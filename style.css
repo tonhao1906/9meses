@@ -1,0 +1,302 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: 340 82% 52%;
+    --primary-foreground: 0 0% 100%;
+    --background: 20 14.3% 4.1%;
+    --foreground: 0 0% 95%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 12 6.5% 15.1%;
+    --accent-foreground: 0 0% 98%;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, hsl(260, 60%, 20%), hsl(280, 70%, 30%));
+    padding: 5rem 1rem;
+}
+
+.hero-content {
+    text-align: center;
+    max-width: 56rem;
+    margin: 0 auto;
+    animation: fadeIn 0.6s ease-out;
+}
+
+.heart-icon {
+    width: 5rem;
+    height: 5rem;
+    color: hsl(var(--primary-foreground));
+    margin: 0 auto 2rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: hsl(var(--primary-foreground));
+    margin-bottom: 1.5rem;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 2rem;
+    max-width: 42rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-button {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85));
+    color: hsl(var(--primary));
+    padding: 1rem 2rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 1.125rem;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.hero-button:hover {
+    transform: scale(1.05);
+}
+
+.gallery-section {
+    padding: 5rem 1rem;
+    background-color: hsl(var(--background));
+}
+
+.love-letter {
+    max-width: 48rem;
+    margin: 0 auto 4rem;
+    text-align: center;
+}
+
+.love-letter p {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    color: hsl(var(--foreground));
+}
+
+.love-signature {
+    font-size: 1.25rem !important;
+    font-weight: 600;
+    color: hsl(var(--primary));
+    margin-top: 1.5rem !important;
+}
+
+.bible-quote {
+    font-size: 1rem !important;
+    font-style: italic;
+    color: hsl(var(--muted-foreground));
+    margin-top: 2rem !important;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    text-align: center;
+    color: hsl(var(--foreground));
+    margin-bottom: 1rem;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: hsl(var(--muted-foreground));
+    margin-bottom: 3rem;
+    max-width: 42rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+}
+
+.photo-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    aspect-ratio: 1;
+    transition: all 0.5s ease;
+}
+
+.photo-card:hover {
+    box-shadow: 0 20px 60px rgba(340, 82%, 52%, 0.3);
+    transform: translateY(-5px);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.photo-card:hover img {
+    transform: scale(1.1);
+}
+
+.video-section {
+    padding: 5rem 1rem;
+    background-color: hsl(var(--accent));
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.video-card {
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    background-color: hsl(var(--muted));
+}
+
+.video-card video {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.bible-section {
+    padding: 5rem 1rem;
+    background-color: hsl(300, 3%, 19%);
+}
+
+.verses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.verse-card {
+    background: linear-gradient(135deg, hsl(260, 55%, 28%), hsl(280, 50%, 35%));
+    padding: 2rem;
+    border-radius: 1rem;
+    border-left: 4px solid hsl(260, 48%, 44%);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.verse-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.verse-text {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: hsl(var(--primary-foreground));
+    margin-bottom: 1rem;
+}
+
+.verse-reference {
+    font-weight: 600;
+    color: hsl(260, 70%, 50%);
+    font-size: 0.875rem;
+}
+
+.footer {
+    padding: 3rem 1rem;
+    background: linear-gradient(135deg, hsl(280, 70%, 25%) 0%, hsl(290, 60%, 40%) 100%);
+    text-align: center;
+}
+
+.footer-text {
+    font-size: 1.25rem;
+    color: hsl(var(--primary-foreground));
+    margin-bottom: 0.5rem;
+}
+
+.footer-date {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.125rem;
+    }
+    
+    .section-title {
+        font-size: 2.25rem;
+    }
+    
+    .photo-grid,
+    .video-grid,
+    .verses-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (min-width: 768px) {
+    .heart-icon {
+        width: 6rem;
+        height: 6rem;
+    }
+    
+    .hero-title {
+        font-size: 4.5rem;
+    }
+}
